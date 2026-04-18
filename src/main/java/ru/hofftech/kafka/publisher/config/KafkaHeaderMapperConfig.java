@@ -9,8 +9,10 @@ import org.springframework.kafka.support.KafkaHeaderMapper;
 import org.springframework.messaging.MessageHeaders;
 import ru.hofftech.kafka.publisher.model.KafkaEnvelopeHeaders;
 
+/** Конфигурация {@link KafkaHeaderMapper} для envelope headers. */
 public class KafkaHeaderMapperConfig {
 
+  /** Набор имен headers, публикуемых в Kafka и читаемых обратно. */
   private static final Set<String> OUTBOUND_HEADERS =
       Set.of(
           KafkaEnvelopeHeaders.SOURCE,
@@ -20,8 +22,19 @@ public class KafkaHeaderMapperConfig {
           KafkaEnvelopeHeaders.TYPE,
           KafkaEnvelopeHeaders.EVENT_TYPE);
 
+  /**
+   * Создает mapper для Kafka binder.
+   *
+   * @return реализация {@link KafkaHeaderMapper}
+   */
   public KafkaHeaderMapper kafkaBinderHeaderMapper() {
     return new KafkaHeaderMapper() {
+      /**
+       * Копирует разрешенные Spring headers в Kafka headers.
+       *
+       * @param headers исходные Spring headers
+       * @param target целевые Kafka headers
+       */
       @Override
       public void fromHeaders(MessageHeaders headers, Headers target) {
         for (String headerName : OUTBOUND_HEADERS) {
@@ -32,6 +45,12 @@ public class KafkaHeaderMapperConfig {
         }
       }
 
+      /**
+       * Копирует разрешенные Kafka headers в Spring headers.
+       *
+       * @param source исходные Kafka headers
+       * @param target целевая map Spring headers
+       */
       @Override
       public void toHeaders(Headers source, Map<String, Object> target) {
         for (Header header : source) {
