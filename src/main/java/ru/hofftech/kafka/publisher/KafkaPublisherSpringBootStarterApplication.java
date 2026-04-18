@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class KafkaPublisherSpringBootStarterApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(KafkaPublisherSpringBootStarterApplication.class, args);
-    }
-
+  public static void main(String[] args) {
+    SpringApplication.run(KafkaPublisherSpringBootStarterApplication.class, args);
+  }
 }

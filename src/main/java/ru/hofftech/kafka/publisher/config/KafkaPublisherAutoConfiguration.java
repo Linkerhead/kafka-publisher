@@ -17,28 +17,23 @@ import ru.hofftech.kafka.publisher.service.KafkaServiceImpl;
 @EnableConfigurationProperties(KafkaPublisherProperties.class)
 public class KafkaPublisherAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean
-    public KafkaService kafkaService(
-            StreamBridge streamBridge,
-            ObjectMapper objectMapper,
-            KafkaPublisherProperties properties
-    ) {
-        return new KafkaServiceImpl(streamBridge, objectMapper, properties);
-    }
+  @Bean
+  @ConditionalOnMissingBean
+  public KafkaService kafkaService(
+      StreamBridge streamBridge, ObjectMapper objectMapper, KafkaPublisherProperties properties) {
+    return new KafkaServiceImpl(streamBridge, objectMapper, properties);
+  }
 
-    @Bean
-    @ConditionalOnMissingBean
-    public KafkaPublisher kafkaPublisher(
-            KafkaService kafkaService,
-            KafkaPublisherProperties properties
-    ) {
-        return new KafkaPublisher(kafkaService, properties);
-    }
+  @Bean
+  @ConditionalOnMissingBean
+  public KafkaPublisher kafkaPublisher(
+      KafkaService kafkaService, KafkaPublisherProperties properties) {
+    return new KafkaPublisher(kafkaService, properties);
+  }
 
-    @Bean(name = "kafkaBinderHeaderMapper")
-    @ConditionalOnMissingBean(name = "kafkaBinderHeaderMapper")
-    public KafkaHeaderMapper kafkaBinderHeaderMapper() {
-        return new KafkaHeaderMapperConfig().kafkaBinderHeaderMapper();
-    }
+  @Bean(name = "kafkaBinderHeaderMapper")
+  @ConditionalOnMissingBean(name = "kafkaBinderHeaderMapper")
+  public KafkaHeaderMapper kafkaBinderHeaderMapper() {
+    return new KafkaHeaderMapperConfig().kafkaBinderHeaderMapper();
+  }
 }

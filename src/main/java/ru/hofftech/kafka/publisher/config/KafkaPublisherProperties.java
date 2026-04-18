@@ -12,12 +12,9 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "hoff.kafka.publisher")
 public class KafkaPublisherProperties {
 
-    @NotBlank
-    private String source;
+  @NotBlank private String source;
 
-    @NotBlank
-    private String payloadVersion = "1.0.0";
+  @NotBlank private String payloadVersion = "1.0.0";
 
-    @NotBlank
-    private String type = "JSON";
+  @NotBlank private String type = "JSON";
 }
